@@ -81,44 +81,42 @@ def signout(request):
 
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import Appointment  # your model
+from .models import Appointment
 from django.contrib.auth.decorators import login_required
 
 @login_required
 def book(request):
     if request.method == 'POST':
-        full_name = request.POST.get('full_name')
-        date = request.POST.get('date')
-        time = request.POST.get('time')
-        notes = request.POST.get('notes')
+        full_name = request.POST['full_name']
+        date = request.POST['date']
+        time = request.POST['time']
+        service_type = request.POST['service_type']
+        notes = request.POST.get('notes', '')
 
-        # Save appointment without created_at
         Appointment.objects.create(
             user=request.user,
             full_name=full_name,
             date=date,
             time=time,
+            service_type=service_type,
             notes=notes
         )
+        messages.success(request, "Appointment booked successfully.")
+        return redirect('dashboard')  # Redirect after booking
 
-        # Add success message
-        messages.success(request, f"Appointment successfully booked for {date} at {time}!")
-
-        # Redirect to dashboard
-        return redirect('dashboard')  # adjust if your dashboard URL name is different
-
+    # ✅ Return booking page on GET request
     return render(request, 'book.html')
 
 
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from .models import Appointment
 
-from django.utils import timezone
-from .models import Appointment  # import your model if not already
-
+@login_required
 def dashboard(request):
-    appointments = Appointment.objects.filter(user=request.user, date__gte=timezone.now()).order_by('date')
-    return render(request, 'dashboard.html', {'appointments': appointments})
-
+    appointments = Appointment.objects.filter(user=request.user).order_by('date', 'time')
+    return render(request, 'dashboard.html', {
+        'appointments': appointments
+    })
 from django.contrib.auth import logout
 from django.shortcuts import redirect
 

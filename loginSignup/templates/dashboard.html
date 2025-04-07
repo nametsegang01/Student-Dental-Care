@@ -160,20 +160,21 @@
 
     <!-- Upcoming Appointments -->
     <div class="section">
-      <h2>Upcoming Appointments</h2>
+      <h2>📅 Upcoming Appointments</h2>
       {% if appointments %}
         <div class="appointments-grid">
           {% for appointment in appointments %}
             <div class="appointment-card">
-              <p><strong>Name:</strong> {{ appointment.full_name }}</p>
-              <p><strong>Date:</strong> {{ appointment.date }}</p>
-              <p><strong>Time:</strong> {{ appointment.time }}</p>
-              <p><strong>Reason:</strong> {{ appointment.notes|default:"N/A" }}</p>
+              <p><strong>👤 Name:</strong> {{ appointment.full_name }}</p>
+              <p><strong>🗓 Date:</strong> {{ appointment.date }}</p>
+              <p><strong>⏰ Time:</strong> {{ appointment.time }}</p>
+              <p><strong>🦷 Service:</strong> {{ appointment.service_type|capfirst }}</p>
+              <p><strong>📝 Notes:</strong> {{ appointment.notes|default:"N/A" }}</p>
 
               <!-- Cancel Button -->
               <form action="{% url 'cancel_appointment' appointment.id %}" method="post">
                 {% csrf_token %}
-                <button type="submit" class="btn-cancel">Cancel Appointment</button>
+                <button type="submit" class="btn-cancel">Cancel</button>
               </form>
             </div>
           {% endfor %}
