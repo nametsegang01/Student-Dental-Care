@@ -32,3 +32,9 @@ Thumbs.db
 # Google credentials
 credentials/
 credentials.json
+
+env/
+credentials/
+.env
+__pycache__/
+db.sqlite3
