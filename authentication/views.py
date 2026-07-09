@@ -22,8 +22,6 @@ def home(request):
 def signup(request):
     if request.method == "POST":
         username = request.POST['username']
-        fname = request.POST['fname']
-        lname = request.POST['lname']
         pass1 = request.POST['pass1']
         pass2 = request.POST['pass2']
 
@@ -44,12 +42,11 @@ def signup(request):
             return redirect('home')
 
         myuser = User.objects.create_user(username=username, password=pass1)
-        myuser.first_name = fname
-        myuser.last_name = lname
         myuser.save()
 
         messages.success(request, "Your account has been successfully created.")
         return redirect('signin')
+    
     
     return render(request, "authentication/signup.html")
 

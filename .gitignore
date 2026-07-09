@@ -1,0 +1,30 @@
+# Virtual Environment
+env/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# SQLite Database
+db.sqlite3
+
+# Environment Variables
+.env
+
+# Static Files
+staticfiles/
+
+# Media
+media/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
