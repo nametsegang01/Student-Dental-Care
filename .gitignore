@@ -28,3 +28,7 @@ media/
 
 # Windows
 Thumbs.db
+
+# Google credentials
+credentials/
+credentials.json
